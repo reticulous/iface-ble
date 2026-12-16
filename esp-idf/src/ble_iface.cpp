@@ -560,13 +560,14 @@ static const char* stageWord(uint8_t s) {
 
 static void cliBleif(const char* args) {
     if (args && strcmp(args, "help") == 0) {
-        cliPrintf("%-*s RNS-over-Bluetooth interface status\n", CLI_HELP_COL, "ble_if");
+        cliPrintf("%-*s RNS-over-Bluetooth interface status; peers; neighbors\n", CLI_HELP_COL, "ble_if [...]");
         return;
     }
     if (args && cliWantsHelp(args)) {
-        cliPrintf("%-*s RNS-over-Bluetooth interface status\n", CLI_HELP_COL, "ble_if");
-        cliPrintf("%-*s one line per peer\n", CLI_HELP_COL, "ble_if peers");
-        cliPrintf("%-*s direct RNS peers (-v for detail)\n", CLI_HELP_COL, "ble_if n[eighbors]");
+        cliPrintf("usage: ble_if [peers|n[eighbors] [-v]]\n");
+        cliPrintf("  (no args)          state, identity, address, peer count, radio, RSSI floor, bitrate\n");
+        cliPrintf("  peers              one line per attached Bluetooth peer\n");
+        cliPrintf("  n[eighbors] [-v]   direct RNS peers over Bluetooth (-v for detail)\n");
         return;
     }
     /* `peers` is Bluetooth: which radios are attached. `neighbors` is
@@ -590,8 +591,11 @@ static void cliBleif(const char* args) {
 }
 
 static void cliBleifPeers(const char* args) {
+    if (args && strcmp(args, "help") == 0) return;
     if (args && cliWantsHelp(args)) {
-        cliPrintf("%-*s one line per peer\n", CLI_HELP_COL, "ble_if peers");
+        cliPrintf("usage: ble_if peers\n");
+        cliPrintf("  one line per attached Bluetooth peer: name, central/peripheral, link stage,\n");
+        cliPrintf("  MTU, RSSI (dBm), fragments in/out\n");
         return;
     }
     int n = 0;
